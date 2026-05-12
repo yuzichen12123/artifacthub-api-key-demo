@@ -1,0 +1,25 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: yzc
+  labels:
+    app.kubernetes.io/version: "0.1.0"
+  annotations:
+    artifacthub.io/displayName: YZC API Key Demo
+    artifacthub.io/changes: |
+      - kind: added
+        description: Initial API key registration demo task.
+spec:
+  description: Prints a message for the Artifact Hub API key registration demo.
+  params:
+    - name: message
+      description: Message printed by the demo task.
+      type: string
+      default: yzc artifacthub api key demo
+  steps:
+    - name: echo-message
+      image: busybox:1.36
+      script: |
+        #!/bin/sh
+        set -eu
+        echo "$(params.message)"
